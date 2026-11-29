@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f5eb">
+  <meta name="description" content="Meet Yasmin through a gamified shinobi profile and learning missions.">
+  <title>About | Yasmin's Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Yasmin's portfolio home"><span class="wordmark-mark" aria-hidden="true">Y</span><span>yasmin<span class="wordmark-dot">.</span></span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link is-current" href="about.html" aria-current="page">About</a>
+        <a class="nav-link" href="projects.html">Projects</a>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to Shinobi Night Mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/></svg>
+        <span data-theme-label>Night mode</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="page-heading">
+      <p class="eyebrow"><span class="eyebrow-line"></span> CHARACTER FILE · 001</p>
+      <h1>Shinobi <span class="accent-text">profile</span></h1>
+      <p class="page-lede">A little about the person behind the pixels. Check off a mission as you learn what I’m working toward.</p>
+    </section>
+
+    <section class="profile-layout" aria-label="Yasmin's profile">
+      <article class="profile-card">
+        <div class="profile-card-top"><span class="file-label">PERSONAL FILE</span><span class="file-number">NO. 001</span></div>
+        <div class="profile-portrait"><img src="images/profilepictureyasmin.jpg" alt="Portrait of Yasmin" loading="lazy"><span class="portrait-mark" aria-hidden="true">忍</span></div>
+        <h2>Yasmin</h2>
+        <p class="profile-role">Student · beginner web maker</p>
+        <div class="profile-divider"></div>
+        <dl class="profile-facts">
+          <div><dt>Village</dt><dd>ADA University</dd></div>
+          <div><dt>Current rank</dt><dd data-rank>Academy student</dd></div>
+          <div><dt>Specialty</dt><dd>Curiosity &amp; creativity</dd></div>
+        </dl>
+        <div class="xp-block">
+          <div class="xp-heading"><span>Learning XP</span><span><strong data-xp>320</strong> / <span data-xp-next>500</span></span></div>
+          <div class="xp-track" role="progressbar" aria-label="Learning experience points" aria-valuemin="0" aria-valuemax="500" aria-valuenow="320" data-xp-progress><span data-xp-bar></span></div>
+          <p data-xp-message aria-live="polite">A few more missions until the next rank.</p>
+        </div>
+      </article>
+
+      <div class="profile-details">
+        <section class="paper-panel about-panel">
+          <p class="eyebrow">MY STORY</p>
+          <h2>Learning by <span class="accent-text">doing.</span></h2>
+          <p>I’m a SITE 1101 student at ADA University, exploring the foundations of web design and development. I enjoy seeing a blank page turn into something clear, useful, and a little bit personal.</p>
+          <p>Right now, I’m practicing the basics, trying new ideas, and building confidence with every project. There’s always another technique to learn—and that’s the fun part.</p>
+        </section>
+        <section class="missions-section" aria-labelledby="missions-title">
+          <div class="missions-heading"><div><p class="eyebrow">YOUR NEXT QUESTS</p><h2 id="missions-title">Learning missions</h2></div><span class="mission-count"><span data-missions-done>0</span> / 3 complete</span></div>
+          <div class="mission-list">
+            <article class="mission-card">
+              <span class="mission-icon" aria-hidden="true">01</span>
+              <div class="mission-copy"><h3>Build the basics</h3><p>Practice HTML structure and CSS styling.</p></div>
+              <button class="mission-button" type="button" data-mission data-points="60" aria-pressed="false" aria-label="Complete mission: Build the basics"><span aria-hidden="true">＋</span></button>
+            </article>
+            <article class="mission-card">
+              <span class="mission-icon" aria-hidden="true">02</span>
+              <div class="mission-copy"><h3>Make it responsive</h3><p>Help every page feel at home on any screen.</p></div>
+              <button class="mission-button" type="button" data-mission data-points="80" aria-pressed="false" aria-label="Complete mission: Make it responsive"><span aria-hidden="true">＋</span></button>
+            </article>
+            <article class="mission-card">
+              <span class="mission-icon" aria-hidden="true">03</span>
+              <div class="mission-copy"><h3>Share the work</h3><p>Publish a project and learn from the process.</p></div>
+              <button class="mission-button" type="button" data-mission data-points="100" aria-pressed="false" aria-label="Complete mission: Share the work"><span aria-hidden="true">＋</span></button>
+            </article>
+          </div>
+          <p class="mission-hint">Each completed quest adds learning XP. Tap again to undo.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell"><span>Made with care · SITE 1101</span><a class="github-link" href="https://github.com/yasxw/yasxw" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8 2.2 3.8 1.6.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.2-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub repository</span><span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
