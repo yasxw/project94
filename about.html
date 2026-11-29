@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f5eb">
-  <meta name="description" content="Meet Yasmin through a gamified shinobi profile and learning missions.">
-  <title>About | Yasmin's Portfolio</title>
+  <meta name="description" content="Explore Yasmin Gurbanova's shinobi dossier: mathematics, robotics, creative hobbies, and learning missions.">
+  <title>Shinobi Dossier | Yasmin Gurbanova</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -13,7 +13,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
-      <a class="wordmark" href="index.html" aria-label="Yasmin's portfolio home"><span class="wordmark-mark" aria-hidden="true">Y</span><span>yasmin<span class="wordmark-dot">.</span></span></a>
+      <a class="wordmark" href="index.html" aria-label="Yasmin Gurbanova home">
+        <svg class="headband-emblem" viewBox="0 0 100 48" aria-hidden="true">
+          <path class="headband-strap" d="M2 16h26v16H2zM72 16h26v16H72z"/>
+          <path class="headband-plate" d="M25 10Q50 3 75 10l5 14-5 14q-25 7-50 0l-5-14z"/>
+          <path class="headband-engraving" d="M51 13c-10-3-18 4-17 11 1 7 11 10 18 5 5-4 4-11-1-12-5-1-9 5-6 8 2 2 5 0 4-2m4 8c5 0 10-3 13-8-6-1-10 1-13 5"/>
+        </svg>
+        <span class="wordmark-name">yasmin<span>.</span></span>
+      </a>
       <div class="nav-links">
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link is-current" href="about.html" aria-current="page">About</a>
@@ -26,24 +33,29 @@
     </nav>
   </header>
 
+  <div class="atmosphere" aria-hidden="true">
+    <span class="atmosphere-swirl">@</span>
+    <svg class="cloud-mark" viewBox="0 0 150 70"><path d="M23 52h97c12 0 18-8 15-17-2-7-8-10-15-9-3-14-20-20-31-10C81 2 57 7 54 24 40 14 24 22 26 35 13 32 6 39 8 46c1 4 7 6 15 6Z"/><path d="M34 43c9-7 18-7 27 0m18-6c8-8 17-9 27-4"/></svg>
+  </div>
+
   <main id="main" class="page-shell">
     <section class="page-heading">
-      <p class="eyebrow"><span class="eyebrow-line"></span> CHARACTER FILE · 001</p>
-      <h1>Shinobi <span class="accent-text">profile</span></h1>
-      <p class="page-lede">A little about the person behind the pixels. Check off a mission as you learn what I’m working toward.</p>
+      <p class="eyebrow"><span class="eyebrow-line"></span> FIELD RECORD · 001</p>
+      <h1>Shinobi <span class="accent-text">dossier</span></h1>
+      <p class="page-lede">A living profile of what I’m learning, what I love making, and the little quests that keep me curious.</p>
     </section>
 
-    <section class="profile-layout" aria-label="Yasmin's profile">
-      <article class="profile-card">
+    <section class="profile-layout" aria-label="Yasmin Gurbanova's profile">
+      <article class="profile-card scroll-panel">
         <div class="profile-card-top"><span class="file-label">PERSONAL FILE</span><span class="file-number">NO. 001</span></div>
-        <div class="profile-portrait"><img src="images/profilepictureyasmin.jpg" alt="Portrait of Yasmin" loading="lazy"><span class="portrait-mark" aria-hidden="true">忍</span></div>
-        <h2>Yasmin</h2>
-        <p class="profile-role">Student · beginner web maker</p>
+        <div class="profile-portrait"><img src="images/profilepictureyasmin.jpg" alt="Portrait of Yasmin Gurbanova" loading="lazy"><span class="portrait-mark" aria-hidden="true">∿</span></div>
+        <h2>Yasmin Gurbanova</h2>
+        <p class="profile-role">Mathematics undergraduate</p>
         <div class="profile-divider"></div>
         <dl class="profile-facts">
-          <div><dt>Village</dt><dd>ADA University</dd></div>
+          <div><dt>Home village</dt><dd>ADA University</dd></div>
+          <div><dt>School</dt><dd>IT &amp; Engineering</dd></div>
           <div><dt>Current rank</dt><dd data-rank>Academy student</dd></div>
-          <div><dt>Specialty</dt><dd>Curiosity &amp; creativity</dd></div>
         </dl>
         <div class="xp-block">
           <div class="xp-heading"><span>Learning XP</span><span><strong data-xp>320</strong> / <span data-xp-next>500</span></span></div>
@@ -53,39 +65,110 @@
       </article>
 
       <div class="profile-details">
-        <section class="paper-panel about-panel">
+        <section class="paper-panel scroll-panel about-panel">
           <p class="eyebrow">MY STORY</p>
-          <h2>Learning by <span class="accent-text">doing.</span></h2>
-          <p>I’m a SITE 1101 student at ADA University, exploring the foundations of web design and development. I enjoy seeing a blank page turn into something clear, useful, and a little bit personal.</p>
-          <p>Right now, I’m practicing the basics, trying new ideas, and building confidence with every project. There’s always another technique to learn—and that’s the fun part.</p>
-        </section>
-        <section class="missions-section" aria-labelledby="missions-title">
-          <div class="missions-heading"><div><p class="eyebrow">YOUR NEXT QUESTS</p><h2 id="missions-title">Learning missions</h2></div><span class="mission-count"><span data-missions-done>0</span> / 3 complete</span></div>
-          <div class="mission-list">
-            <article class="mission-card">
-              <span class="mission-icon" aria-hidden="true">01</span>
-              <div class="mission-copy"><h3>Build the basics</h3><p>Practice HTML structure and CSS styling.</p></div>
-              <button class="mission-button" type="button" data-mission data-points="60" aria-pressed="false" aria-label="Complete mission: Build the basics"><span aria-hidden="true">＋</span></button>
-            </article>
-            <article class="mission-card">
-              <span class="mission-icon" aria-hidden="true">02</span>
-              <div class="mission-copy"><h3>Make it responsive</h3><p>Help every page feel at home on any screen.</p></div>
-              <button class="mission-button" type="button" data-mission data-points="80" aria-pressed="false" aria-label="Complete mission: Make it responsive"><span aria-hidden="true">＋</span></button>
-            </article>
-            <article class="mission-card">
-              <span class="mission-icon" aria-hidden="true">03</span>
-              <div class="mission-copy"><h3>Share the work</h3><p>Publish a project and learn from the process.</p></div>
-              <button class="mission-button" type="button" data-mission data-points="100" aria-pressed="false" aria-label="Complete mission: Share the work"><span aria-hidden="true">＋</span></button>
-            </article>
-          </div>
-          <p class="mission-hint">Each completed quest adds learning XP. Tap again to undo.</p>
+          <h2>Maths, making, <span class="accent-text">and motion.</span></h2>
+          <p>I’m studying mathematics at ADA University’s School of IT and Engineering. I enjoy the moment a tricky problem starts to make sense—and I like taking that same curiosity into projects I can build, test, and improve.</p>
+          <p>My interests range from JavaScript and robotics to clay, music, and martial arts. I’m still learning in all of them, and I like that there’s always another small thing to get better at.</p>
         </section>
       </div>
+    </section>
+
+    <div class="scroll-divider section-divider" aria-hidden="true">
+      <span></span><svg viewBox="0 0 40 40"><path d="M20 2 24 14 37 10 27 20 37 30 24 26 20 38 16 26 3 30 13 20 3 10 16 14Z"/><circle cx="20" cy="20" r="3"/></svg><span></span>
+    </div>
+
+    <section class="skills-section" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">CHAKRA CONTROL</p><h2 id="skills-title">My training <span class="accent-text">grounds.</span></h2></div>
+        <p>These are the things I make time for. The glowing bars are just a visual focus meter—not grades or a ranking.</p>
+      </div>
+      <div class="skill-scroll scroll-panel">
+        <div class="skill-grid">
+          <article class="chakra-skill"><div class="skill-label"><h3>Mathematics</h3><span>Patterns &amp; proofs</span></div><div class="chakra-track" aria-hidden="true"><span style="--level: 88%"></span></div></article>
+          <article class="chakra-skill"><div class="skill-label"><h3>JavaScript &amp; EV3 Robotics</h3><span>Code in motion</span></div><div class="chakra-track" aria-hidden="true"><span style="--level: 72%"></span></div></article>
+          <article class="chakra-skill"><div class="skill-label"><h3>3D Modeling &amp; Video Editing</h3><span>Digital craft</span></div><div class="chakra-track" aria-hidden="true"><span style="--level: 63%"></span></div></article>
+          <article class="chakra-skill"><div class="skill-label"><h3>Speedcubing</h3><span>Fast fingers, calm focus</span></div><div class="chakra-track" aria-hidden="true"><span style="--level: 82%"></span></div></article>
+          <article class="chakra-skill"><div class="skill-label"><h3>Pottery &amp; Clay Art</h3><span>Made by hand</span></div><div class="chakra-track" aria-hidden="true"><span style="--level: 66%"></span></div></article>
+          <article class="chakra-skill"><div class="skill-label"><h3>Judo &amp; Kickboxing</h3><span>Balance &amp; discipline</span></div><div class="chakra-track" aria-hidden="true"><span style="--level: 70%"></span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="scroll-divider section-divider" aria-hidden="true">
+      <span></span><svg viewBox="0 0 40 40"><path d="M20 2 24 14 37 10 27 20 37 30 24 26 20 38 16 26 3 30 13 20 3 10 16 14Z"/><circle cx="20" cy="20" r="3"/></svg><span></span>
+    </div>
+
+    <section class="hobbies-section" aria-labelledby="hobbies-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">UNROLL A MEMORY</p><h2 id="hobbies-title">Off-screen <span class="accent-text">scrolls.</span></h2></div>
+        <p>Tap a scroll to open it. Each one holds a small story from outside the classroom.</p>
+      </div>
+      <div class="hobby-grid">
+        <details class="hobby-scroll scroll-panel">
+          <summary><span class="hobby-seal" aria-hidden="true">01</span><span class="hobby-title"><strong>Puzzles since childhood</strong><small>Rubik’s cubes &amp; Megaminx</small></span><span class="scroll-toggle" aria-hidden="true">+</span></summary>
+          <div class="hobby-story"><p>I started solving Rubik’s cubes when I was about seven or eight. I still like the feeling of turning a scrambled puzzle into a pattern, and the Megaminx gives me a whole new set of sides to think through.</p></div>
+        </details>
+        <details class="hobby-scroll scroll-panel">
+          <summary><span class="hobby-seal" aria-hidden="true">02</span><span class="hobby-title"><strong>Clay under my fingers</strong><small>Pottery &amp; handmade ceramics</small></span><span class="scroll-toggle" aria-hidden="true">+</span></summary>
+          <div class="hobby-story"><p>I enjoy making ceramics by hand. Clay asks me to slow down, pay attention, and accept that the shape might change while I’m working on it—which is a nice balance to solving things on a screen.</p></div>
+        </details>
+        <details class="hobby-scroll scroll-panel">
+          <summary><span class="hobby-seal" aria-hidden="true">03</span><span class="hobby-title"><strong>A tournament to remember</strong><small>Judo, kickboxing &amp; movement</small></span><span class="scroll-toggle" aria-hidden="true">+</span></summary>
+          <div class="hobby-story"><p>I won a judo tournament when I was a child, and I still remember how proud I felt. Judo taught me to keep my balance and try again; kickboxing keeps me moving and focused now.</p></div>
+        </details>
+        <details class="hobby-scroll scroll-panel">
+          <summary><span class="hobby-seal" aria-hidden="true">04</span><span class="hobby-title"><strong>Rhythm in different forms</strong><small>Piano &amp; breakdance</small></span><span class="scroll-toggle" aria-hidden="true">+</span></summary>
+          <div class="hobby-story"><p>I’ve spent time at the piano and on the breakdance floor. They’re very different ways to learn rhythm, but both reward patience, repetition, and being willing to look a little awkward while you practise.</p></div>
+        </details>
+        <details class="hobby-scroll scroll-panel">
+          <summary><span class="hobby-seal" aria-hidden="true">05</span><span class="hobby-title"><strong>Build, take apart, repeat</strong><small>Technic sets &amp; mechanisms</small></span><span class="scroll-toggle" aria-hidden="true">+</span></summary>
+          <div class="hobby-story"><p>I’ve always liked figuring out how things fit and move. LEGO Technic sets let me follow that curiosity piece by piece—and often send me back to the instructions to see how the mechanism works.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <div class="scroll-divider section-divider" aria-hidden="true">
+      <span></span><svg viewBox="0 0 40 40"><path d="M20 2 24 14 37 10 27 20 37 30 24 26 20 38 16 26 3 30 13 20 3 10 16 14Z"/><circle cx="20" cy="20" r="3"/></svg><span></span>
+    </div>
+
+    <section class="seal-game-section" aria-labelledby="seal-game-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">A SEALED NOTE</p><h2 id="seal-game-title">Hand-sign <span class="accent-text">unlocker.</span></h2></div>
+        <p>There’s one last scroll in the archive. Follow the three-seal clue to open it.</p>
+      </div>
+      <div class="seal-game scroll-panel">
+        <p class="seal-clue"><span aria-hidden="true">⌁</span> Seal sequence: <strong>Spiral → Leaf → Spark</strong></p>
+        <div class="seal-buttons" role="group" aria-label="Choose a hand-sign seal">
+          <button type="button" class="hand-seal" data-seal="spiral"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M29 12a12 12 0 1 0 2 14M25 9l5 3-1 6M20 12c-5 0-8 4-8 8s4 7 8 7c4 0 6-3 6-6 0-3-2-5-5-5-2 0-4 2-4 4"/></svg><span>Spiral</span></button>
+          <button type="button" class="hand-seal" data-seal="leaf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 29C9 14 20 8 32 8c0 12-6 23-21 24m-2-3 17-17m-11 9 8 1"/></svg><span>Leaf</span></button>
+          <button type="button" class="hand-seal" data-seal="spark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m22 4-3 12-10 4 10 3 3 13 4-13 9-3-9-4zM8 8v7m-3-3h7"/></svg><span>Spark</span></button>
+        </div>
+        <p class="seal-status" data-seal-status aria-live="polite">Choose the seals in order to unlock the note.</p>
+        <article class="secret-scroll scroll-panel" data-secret-scroll hidden>
+          <p class="eyebrow">SEALED NOTE · UNLOCKED</p>
+          <h3 tabindex="-1" data-secret-heading>A goal beyond the horizon</h3>
+          <p>My goal is to complete my BSc at ADA University and then pursue a Master’s degree in Europe. I’m especially drawn to France or the Netherlands, and I’m working toward that one step at a time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="missions-section final-missions" aria-labelledby="missions-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE NEXT QUEST</p><h2 id="missions-title">Learning <span class="accent-text">missions.</span></h2></div>
+        <span class="mission-count"><span data-missions-done>0</span> / 3 complete</span>
+      </div>
+      <div class="mission-list">
+        <article class="mission-card"><span class="mission-icon" aria-hidden="true">01</span><div class="mission-copy"><h3>Build the basics</h3><p>Practice HTML structure and CSS styling.</p></div><button class="mission-button" type="button" data-mission data-points="60" aria-pressed="false" aria-label="Complete mission: Build the basics"><span aria-hidden="true">＋</span></button></article>
+        <article class="mission-card"><span class="mission-icon" aria-hidden="true">02</span><div class="mission-copy"><h3>Make it responsive</h3><p>Help every page feel at home on any screen.</p></div><button class="mission-button" type="button" data-mission data-points="80" aria-pressed="false" aria-label="Complete mission: Make it responsive"><span aria-hidden="true">＋</span></button></article>
+        <article class="mission-card"><span class="mission-icon" aria-hidden="true">03</span><div class="mission-copy"><h3>Share the work</h3><p>Publish a project and learn from the process.</p></div><button class="mission-button" type="button" data-mission data-points="100" aria-pressed="false" aria-label="Complete mission: Share the work"><span aria-hidden="true">＋</span></button></article>
+      </div>
+      <p class="mission-hint">Each completed quest adds learning XP. Tap again to undo.</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-shell"><span>Made with care · SITE 1101</span><a class="github-link" href="https://github.com/yasxw/yasxw" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8 2.2 3.8 1.6.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.2-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub repository</span><span aria-hidden="true">↗</span></a></div>
+    <div class="footer-shell"><a class="github-link" href="https://github.com/yasxw/yasxw" target="_blank" rel="noopener noreferrer" aria-label="Yasmin Gurbanova's GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8 2.2 3.8 1.6.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.2-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg></a></div>
   </footer>
 </body>
 </html>

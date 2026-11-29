@@ -6,12 +6,14 @@ root.dataset.theme = savedTheme === "night" ? "night" : "scroll";
 
 function updateThemeButtons() {
   const isNight = root.dataset.theme === "night";
+  const themeColor = document.querySelector('meta[name="theme-color"]');
   themeButtons.forEach((button) => {
     const label = button.querySelector("[data-theme-label]");
     button.setAttribute("aria-label", isNight ? "Switch to Scroll Mode" : "Switch to Shinobi Night Mode");
     button.setAttribute("aria-pressed", String(isNight));
     if (label) label.textContent = isNight ? "Scroll mode" : "Night mode";
   });
+  if (themeColor) themeColor.content = isNight ? "#141824" : "#f9f5eb";
 }
 
 updateThemeButtons();
@@ -76,4 +78,37 @@ if (missionButtons.length) {
   });
 
   updateProfile();
+}
+
+const sealButtons = [...document.querySelectorAll("[data-seal]")];
+const secretScroll = document.querySelector("[data-secret-scroll]");
+
+if (sealButtons.length && secretScroll) {
+  const sealSequence = ["spiral", "leaf", "spark"];
+  const sealStatus = document.querySelector("[data-seal-status]");
+  const secretHeading = document.querySelector("[data-secret-heading]");
+  let sequenceIndex = 0;
+
+  sealButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.seal !== sealSequence[sequenceIndex]) {
+        sequenceIndex = 0;
+        sealStatus.textContent = "The seal did not hold. Start again with Spiral.";
+        return;
+      }
+
+      sequenceIndex += 1;
+      if (sequenceIndex < sealSequence.length) {
+        sealStatus.textContent = `${sequenceIndex} of ${sealSequence.length} seals set. Keep going.`;
+        return;
+      }
+
+      secretScroll.hidden = false;
+      sealStatus.textContent = "All three seals align. The scroll is unlocked.";
+      sealButtons.forEach((sealButton) => {
+        sealButton.disabled = true;
+      });
+      secretHeading.focus();
+    });
+  });
 }

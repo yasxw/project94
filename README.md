@@ -4,18 +4,19 @@ A lightweight personal portfolio for the SITE 1101 course at ADA University. It 
 
 ## Pages and files
 
-- `index.html` — Home page and introduction.
-- `about.html` — Shinobi-inspired profile with interactive learning missions and XP.
-- `projects.html` — Project gallery using photos in `images/`.
-- `css/style.css` — Shared responsive layout, typography, and Scroll / Shinobi Night themes.
-- `js/main.js` — Shared theme switcher and About page mission interactions.
+- `index.html` — Home, mathematics profile, personal motto, and project shortcuts.
+- `about.html` — Interactive shinobi dossier with chakra focus meters, expandable hobby scrolls, a seal-sequence unlocker, and learning missions.
+- `projects.html` — Three SITE 1101 project write-ups with photos and YouTube demos.
+- `css/style.css` — Shared responsive layout, original SVG-inspired shinobi details, parchment scroll cards, and Scroll / Shinobi Night themes.
+- `js/main.js` — Shared theme switcher, learning XP, and the hand-sign seal game.
 - `images/` — Profile and project images.
 
 ## Features
 
-- Shared Home, About, and Projects navigation and a GitHub repository link in every footer.
-- A parchment-inspired light theme and a dark theme, with the selected theme remembered in the browser.
-- An interactive About page: completing or undoing missions updates learning XP, rank, and progress.
+- Shared Home, About, and Projects navigation and an icon-only GitHub repository link in every footer.
+- A parchment light theme and a dark `#141824` theme with orange chakra accents; the selected theme is remembered in the browser.
+- An interactive About page: hobby scrolls unroll on click, the seal sequence reveals a hidden goal, and missions update learning XP and rank.
+- Project videos open on YouTube in a new tab.
 - Responsive layouts, keyboard-visible focus styles, and reduced-motion support.
 - No build tools or dependencies are required.
 
@@ -33,4 +34,4 @@ Then visit `http://localhost:8000`.
 
 In the repository's **Settings → Pages**, choose the `main` branch and `/ (root)` as the publishing source. The relative page, stylesheet, script, and image links work from the project site's `/yasxw/` path.
 
-Replace the project descriptions and image files with your final portfolio content as your work develops.
+Project descriptions and photos are stored in the `projects.html` markup and `images/` folder. Adjust the decorative chakra meter widths in `about.html` as needed.
