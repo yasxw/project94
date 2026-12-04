@@ -607,7 +607,8 @@ main { position: relative; z-index: 1; }
 .diploma-corner-tr { top: 9px; right: 9px; border-width: 1px 1px 0 0; }
 .diploma-corner-bl { bottom: 9px; left: 9px; border-width: 0 0 1px 1px; }
 .diploma-corner-br { right: 9px; bottom: 9px; border-width: 0 1px 1px 0; }
-.score-seal { min-height: 140px; border-left: 5px solid var(--accent); background: var(--paper-warm); }
+.score-card { border-top: 2px solid var(--accent); background: var(--paper-panel); }
+.score-seal { min-height: 140px; border-left: 0; background: var(--paper-panel); }
 .score-seal strong { color: var(--ink); font-family: var(--font-display); font-size: 20px; text-transform: uppercase; }
 .score-kicker { color: var(--accent-text); }
 .score-prompt { color: var(--ink-faint); }
