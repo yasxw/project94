@@ -7,13 +7,17 @@ root.dataset.theme = savedTheme === "night" ? "night" : "scroll";
 function updateThemeButtons() {
   const isNight = root.dataset.theme === "night";
   const themeColor = document.querySelector('meta[name="theme-color"]');
+
   themeButtons.forEach((button) => {
     const label = button.querySelector("[data-theme-label]");
-    button.setAttribute("aria-label", isNight ? "Switch to Scroll Mode" : "Switch to Shinobi Night Mode");
+    button.setAttribute("aria-label", isNight
+      ? "Switch to Light Mode"
+      : "Switch to Dark Mode");
     button.setAttribute("aria-pressed", String(isNight));
-    if (label) label.textContent = isNight ? "Scroll mode" : "Night mode";
+    if (label) label.textContent = isNight ? "Light Mode" : "Dark Mode";
   });
-  if (themeColor) themeColor.content = isNight ? "#141824" : "#f9f5eb";
+
+  if (themeColor) themeColor.content = isNight ? "#0d0d0f" : "#f7eed3";
 }
 
 updateThemeButtons();
@@ -26,89 +30,107 @@ themeButtons.forEach((button) => {
   });
 });
 
-const missionButtons = [...document.querySelectorAll("[data-mission]")];
+const trial = document.querySelector("[data-chakra-trial]");
 
-if (missionButtons.length) {
-  const startingXp = 320;
-  const rankLevels = [
-    { name: "Academy student", threshold: 0 },
-    { name: "Genin", threshold: 500 },
-    { name: "Chunin", threshold: 850 },
-    { name: "Jonin", threshold: 1250 },
-  ];
-  const xpValue = document.querySelector("[data-xp]");
-  const xpNext = document.querySelector("[data-xp-next]");
-  const xpBar = document.querySelector("[data-xp-bar]");
-  const xpTrack = document.querySelector("[data-xp-progress]");
-  const rankLabel = document.querySelector("[data-rank]");
-  const xpMessage = document.querySelector("[data-xp-message]");
-  const missionsDone = document.querySelector("[data-missions-done]");
+if (trial) {
+  const natureButtons = [...trial.querySelectorAll("[data-nature]")];
+  const natureCards = [...trial.querySelectorAll("[data-nature-card]")];
+  const quizQuestions = [...trial.querySelectorAll("[data-quiz-question]")];
+  const progress = trial.querySelector("[data-chakra-progress]");
+  const fill = trial.querySelector("[data-chakra-fill]");
+  const status = trial.querySelector("[data-trial-status]");
+  const rankLabels = document.querySelectorAll("[data-trial-rank]");
+  const secretStage = trial.querySelector("[data-secret-stage]");
+  const earnedNatures = new Set();
+  let chakra = 0;
+  let quizRewarded = false;
+  let secretUnlocked = false;
 
-  function updateProfile() {
-    const completed = missionButtons.filter((button) => button.getAttribute("aria-pressed") === "true");
-    const xp = startingXp + completed.reduce((total, button) => total + Number(button.dataset.points), 0);
-    let rankIndex = rankLevels.findIndex((rank, index) => xp >= rank.threshold && (!rankLevels[index + 1] || xp < rankLevels[index + 1].threshold));
-    if (rankIndex < 0) rankIndex = rankLevels.length - 1;
-    const currentRank = rankLevels[rankIndex];
-    const nextRank = rankLevels[rankIndex + 1];
-    const rangeStart = currentRank.threshold;
-    const rangeEnd = nextRank ? nextRank.threshold : currentRank.threshold + 500;
-    const progress = nextRank ? ((xp - rangeStart) / (rangeEnd - rangeStart)) * 100 : 100;
-
-    xpValue.textContent = String(xp);
-    xpNext.textContent = nextRank ? String(nextRank.threshold) : "MAX";
-    xpBar.style.width = `${progress}%`;
-    xpTrack.setAttribute("aria-valuemax", String(rangeEnd));
-    xpTrack.setAttribute("aria-valuenow", String(xp));
-    xpTrack.setAttribute("aria-valuetext", `${xp} learning XP${nextRank ? `; ${rangeEnd - xp} until ${nextRank.name}` : "; highest rank reached"}`);
-    rankLabel.textContent = currentRank.name;
-    missionsDone.textContent = String(completed.length);
-    xpMessage.textContent = nextRank ? `${rangeEnd - xp} XP until ${nextRank.name}.` : "Highest rank reached. Keep learning!";
+  function currentRank(value) {
+    if (value >= 75) return "Kage";
+    if (value >= 50) return "Jonin";
+    if (value >= 25) return "Chunin";
+    return "Academy Student";
   }
 
-  missionButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const isComplete = button.getAttribute("aria-pressed") === "true";
-      button.setAttribute("aria-pressed", String(!isComplete));
-      button.setAttribute("aria-label", `${isComplete ? "Complete" : "Undo"} mission: ${button.closest(".mission-card").querySelector("h3").textContent}`);
-      button.querySelector("span").textContent = isComplete ? "＋" : "✓";
-      button.closest(".mission-card").classList.toggle("is-complete", !isComplete);
-      updateProfile();
+  function updateTrial(message) {
+    const rank = currentRank(chakra);
+    fill.style.width = `${chakra}%`;
+    progress.setAttribute("aria-valuenow", String(chakra));
+    progress.setAttribute("aria-valuetext", `${chakra}% chakra; ${rank} rank`);
+    rankLabels.forEach((label) => {
+      label.textContent = rank;
     });
-  });
 
-  updateProfile();
-}
+    if (message) status.textContent = message;
 
-const sealButtons = [...document.querySelectorAll("[data-seal]")];
-const secretScroll = document.querySelector("[data-secret-scroll]");
+    if (chakra >= 100 && !secretUnlocked) {
+      secretUnlocked = true;
+      secretStage.hidden = false;
+      requestAnimationFrame(() => secretStage.classList.add("is-breaking"));
+      window.setTimeout(() => secretStage.classList.add("is-unlocked"), 320);
+      status.textContent = "Chakra fully charged. The Future Mission Scroll is unlocked.";
+    }
+  }
 
-if (sealButtons.length && secretScroll) {
-  const sealSequence = ["spiral", "leaf", "spark"];
-  const sealStatus = document.querySelector("[data-seal-status]");
-  const secretHeading = document.querySelector("[data-secret-heading]");
-  let sequenceIndex = 0;
+  function addChakra(amount, message) {
+    const previousChakra = chakra;
+    chakra = Math.min(100, chakra + amount);
+    updateTrial(chakra === previousChakra && amount > 0
+      ? "Your chakra is fully charged. The new story is still revealed."
+      : message);
+  }
 
-  sealButtons.forEach((button) => {
+  natureButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      if (button.dataset.seal !== sealSequence[sequenceIndex]) {
-        sequenceIndex = 0;
-        sealStatus.textContent = "The seal did not hold. Start again with Spiral.";
-        return;
-      }
-
-      sequenceIndex += 1;
-      if (sequenceIndex < sealSequence.length) {
-        sealStatus.textContent = `${sequenceIndex} of ${sealSequence.length} seals set. Keep going.`;
-        return;
-      }
-
-      secretScroll.hidden = false;
-      sealStatus.textContent = "All three seals align. The scroll is unlocked.";
-      sealButtons.forEach((sealButton) => {
-        sealButton.disabled = true;
+      const nature = button.dataset.nature;
+      natureButtons.forEach((natureButton) => {
+        natureButton.setAttribute("aria-pressed", String(natureButton === button));
       });
-      secretHeading.focus();
+      natureCards.forEach((card) => {
+        card.hidden = card.dataset.natureCard !== nature;
+      });
+
+      if (earnedNatures.has(nature)) {
+        updateTrial("You’ve already charged this chakra nature. Choose another seal to continue.");
+        return;
+      }
+
+      earnedNatures.add(nature);
+      addChakra(25, `${button.querySelector(".nature-name").textContent.replace(/\s+/g, " ").trim()} revealed · +25% chakra.`);
     });
   });
+
+  quizQuestions.forEach((question) => {
+    const answers = [...question.querySelectorAll("[data-quiz-answer]")];
+    const feedback = question.querySelector(".quiz-feedback");
+
+    answers.forEach((answer) => {
+      answer.addEventListener("click", () => {
+        if (question.dataset.complete === "true") return;
+
+        if (answer.dataset.quizAnswer !== "correct") {
+          feedback.textContent = "Not quite. Give it another try.";
+          question.classList.remove("is-correct");
+          return;
+        }
+
+        question.dataset.complete = "true";
+        question.classList.add("is-correct");
+        feedback.textContent = "Correct seal.";
+        answers.forEach((option) => {
+          option.disabled = true;
+          option.setAttribute("aria-pressed", String(option === answer));
+        });
+
+        const allCorrect = quizQuestions.every((quizQuestion) => quizQuestion.dataset.complete === "true");
+        if (allCorrect && !quizRewarded) {
+          quizRewarded = true;
+          addChakra(25, "Both answers are correct. Quiz complete · +25% chakra.");
+        }
+      });
+    });
+  });
+
+  updateTrial("Select a chakra nature or complete the two-question quiz to advance the trial.");
 }
