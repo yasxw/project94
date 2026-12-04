@@ -582,20 +582,21 @@ main { position: relative; z-index: 1; }
 .academic-section { padding-bottom: 36px; }
 .academic-section > .section-heading { margin-bottom: 17px; }
 .academic-section > .section-heading > p, .skills-section > .section-heading > p { max-width: 350px; color: var(--ink-soft); font-size: 11px; line-height: 1.7; }
-.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
 .credential-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--paper-panel); box-shadow: var(--shadow); }
 .credential-trigger { position: relative; min-height: 114px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 17px 20px; cursor: pointer; list-style: none; transition: transform 260ms ease, box-shadow 260ms ease; }
 .credential-trigger::-webkit-details-marker { display: none; }
 .credential-trigger::marker { content: ""; }
 .credential-trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
-.diploma-card { border: 1px solid #d4af37; background: #3d0c11; perspective: 900px; }
-.diploma-cover { min-height: 140px; transform-origin: left center; background: linear-gradient(105deg, #3d0c11, #7a1622 72%, #5d111a); color: #f7eed3; box-shadow: inset 11px 0 15px -11px rgb(13 13 15 / 92%), inset 13px 0 0 -11px #d4af37; }
+.diploma-card { overflow: visible; border: 1px solid #d4af37; background: #3d0c11; perspective: 900px; }
+.diploma-cover { min-height: 140px; transform-origin: center; background: linear-gradient(105deg, #3d0c11, #7a1622 72%, #5d111a); color: #f7eed3; box-shadow: inset 11px 0 15px -11px rgb(13 13 15 / 92%), inset 13px 0 0 -11px #d4af37; }
 .diploma-cover::before { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: 14px; background: linear-gradient(90deg, rgb(13 13 15 / 44%), rgb(212 175 55 / 30%) 5px, transparent); content: ""; pointer-events: none; }
 .diploma-cover::after { position: absolute; z-index: 2; top: 12px; right: 12px; bottom: 12px; left: 12px; border: 1px solid #d4af37; box-shadow: inset 0 0 0 3px #7a1622, inset 0 0 0 4px #efe0a8; background: linear-gradient(108deg, transparent 35%, rgb(239 224 168 / 20%) 48%, transparent 61%); background-size: 220% 100%; background-position: 100% 0; background-repeat: no-repeat; content: ""; pointer-events: none; transition: background-position 560ms ease; }
-.diploma-card:hover .diploma-cover, .diploma-card[open] .diploma-cover { transform: perspective(900px) rotateY(-4deg) translate3d(4px, -3px, 8px); box-shadow: 10px 8px 18px rgb(13 13 15 / 30%), inset 11px 0 15px -11px rgb(13 13 15 / 92%), inset 13px 0 0 -11px #d4af37; }
+.diploma-card:hover .diploma-cover, .diploma-card[open] .diploma-cover { transform: perspective(900px) translate3d(0, -3px, 7px) scale(1.01); box-shadow: 10px 8px 18px rgb(13 13 15 / 30%), inset 11px 0 15px -11px rgb(13 13 15 / 92%), inset 13px 0 0 -11px #d4af37; }
 .diploma-card:hover .diploma-cover::after { background-position: 0 0; }
 .diploma-cover > :not(.diploma-crest):not(.diploma-corner) { position: relative; z-index: 1; }
 .diploma-ribbon, .score-kicker { color: var(--paper-warm); font-size: 8px; font-weight: 700; letter-spacing: .18em; }
+.diploma-cover .diploma-ribbon { color: #efe0a8; }
 .diploma-grade { margin-top: 5px; font-family: var(--font-display); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .diploma-cover strong { font-family: var(--font-display); font-size: 20px; letter-spacing: -.04em; text-transform: uppercase; }
 .diploma-cover small, .score-prompt { color: rgb(247 238 211 / 76%); font-size: 9px; }
